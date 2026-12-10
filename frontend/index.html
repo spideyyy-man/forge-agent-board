@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Dispatch Board</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #1e1e1e;
+            color: #f0f0f0;
+        }
+        nav {
+            background-color: #333;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: flex-start;
+            gap: 15px;
+        }
+        nav button {
+            background-color: #555;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        nav button:hover {
+            background-color: #777;
+        }
+        .view-section {
+            display: none;
+            padding: 20px;
+        }
+        .view-section.active {
+            display: block;
+        }
+        /* Dispatch Board specific styles */
+        #view-board {
+            display: flex;
+            gap: 20px;
+        }
+        #products-sidebar {
+            width: 250px;
+            background-color: #2a2a2a;
+            padding: 15px;
+            border-radius: 8px;
+            min-height: calc(100vh - 100px); /* Adjust as needed */
+        }
+        #agent-columns {
+            flex-grow: 1;
+            display: flex;
+            gap: 15px;
+            overflow-x: auto;
+        }
+        .agent-column {
+            min-width: 200px;
+            background-color: #2a2a2a;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        /* Master Forms/Lists styles */
+        form {
+            background-color: #2a2a2a;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        form input, form textarea {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+            border: 1px solid #555;
+            background-color: #333;
+            color: #f0f0f0;
+        }
+        form button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        form button:hover {
+            background-color: #0056b3;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        ul li {
+            background-color: #2a2a2a;
+            padding: 10px;
+            margin-bottom: 5px;
+            border-radius: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        ul li button {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        ul li button:hover {
+            background-color: #c82333;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <button id="nav-board">Board</button>
+        <button id="nav-products">Products Master</button>
+        <button id="nav-agents">AI Agents Master</button>
+    </nav>
+
+    <div id="view-board" class="view-section active">
+        <h2>Dispatch Board</h2>
+        <div id="products-sidebar">
+            <h3>Products</h3>
+            <!-- Draggable product cards will go here -->
+        </div>
+        <div id="agent-columns">
+            <!-- AI agent columns for drag and drop will go here -->
+        </div>
+    </div>
+
+    <div id="view-products" class="view-section">
+        <h2>Products Master</h2>
+        <form id="product-form">
+            <input type="text" id="prod-name" placeholder="Product Name" required>
+            <textarea id="prod-desc" placeholder="Product Description"></textarea>
+            <button type="submit">Add Product</button>
+        </form>
+        <h3>Product List</h3>
+        <ul id="products-master-list">
+            <!-- Product items will be listed here -->
+        </ul>
+    </div>
+
+    <div id="view-agents" class="view-section">
+        <h2>AI Agents Master</h2>
+        <form id="agent-form">
+            <input type="text" id="agent-name" placeholder="Agent Name" required>
+            <input type="text" id="agent-role" placeholder="Agent Role">
+            <button type="submit">Add Agent</button>
+        </form>
+        <h3>Agent List</h3>
+        <ul id="agents-master-list">
+            <!-- Agent items will be listed here -->
+        </ul>
+    </div>
+
+    <script src="app.js" defer></script>
+</body>
+</html>
